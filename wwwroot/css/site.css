@@ -105,6 +105,9 @@ a:hover {
 /* ---------- Navigation ---------- */
 
 header {
+    /* Keeps the mobile menu above the page's tiles */
+    position: relative;
+    z-index: 10;
     background-color: rgba(20, 12, 16, 0.75);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--surface-border);
@@ -328,3 +331,71 @@ footer {
     footer a {
         color: var(--heading-color);
     }
+
+/* ---------- Effects (the Angular components in client/ drive the interactive ones) ---------- */
+
+portfolio-embers {
+    position: absolute;
+}
+
+/* Holds the button's place until the component loads, so the menu doesn't jump */
+.palette-li {
+    display: flex;
+    align-items: center;
+    min-width: 9.5rem;
+    padding: 0 1rem;
+}
+
+@media screen and (max-width: 700px) {
+    .palette-li {
+        padding: 1em 2.5em;
+    }
+}
+
+/* A glow that follows the pointer around a tile's border. tile-glow.ts sets --glow-x/y. */
+.main-page-element,
+.project,
+.contact-card,
+.cert-object,
+.about-panel {
+    position: relative;
+}
+
+    .main-page-element::after,
+    .project::after,
+    .contact-card::after,
+    .cert-object::after,
+    .about-panel::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 2px;
+        border-radius: inherit;
+        background: radial-gradient(260px circle at var(--glow-x, 50%) var(--glow-y, 50%), var(--accent-hover), #e11d74 45%, transparent 75%);
+        /* Cut the middle out, leaving a 2px ring */
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: 0;
+        transition: opacity 250ms ease;
+        pointer-events: none;
+    }
+
+@media (hover: hover) {
+    .main-page-element:hover::after,
+    .project:hover::after,
+    .contact-card:hover::after,
+    .cert-object:hover::after,
+    .about-panel:hover::after {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Fade between pages rather than flashing */
+    @view-transition {
+        navigation: auto;
+    }
+
+    @keyframes rise-in {
+        from { opacity: 0; transform: translateY(18px); }
+    }
+}

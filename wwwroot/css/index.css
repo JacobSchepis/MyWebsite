@@ -197,7 +197,45 @@
     justify-content: center;
 }
 
-/* Featured project tile */
+/* Featured projects: a row of slides that scrolls and snaps, one at a time.
+   client/src/app/gallery adds the buttons, thumbnails and autoplay. */
+
+.gallery-track {
+    flex: 1;
+    display: flex;
+    gap: 1rem;
+    min-height: 0;
+    /* Room for the focus outlines, which scrolling would otherwise clip */
+    margin: -5px;
+    padding: 5px;
+    scroll-padding: 5px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+    /* The gallery's own buttons replace the scrollbar once they've loaded */
+    .gallery-track:has(+ portfolio-gallery:defined) {
+        scrollbar-width: none;
+    }
+
+.gallery-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+    .gallery-slide .action-links {
+        margin-top: auto;
+    }
+
+portfolio-gallery {
+    display: block;
+    min-height: 40px;
+}
 
 .featured-image {
     display: block;
@@ -225,7 +263,7 @@
 }
 
     .project-tile:hover {
-        transform: translateY(-3px);
+        transform: perspective(700px) translateY(-3px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
         border-color: var(--accent);
         color: var(--text-color);
     }
@@ -292,4 +330,29 @@
 
 .tile-arrow {
     margin-left: 0.3rem;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Tiles rise into place one after another */
+    .main-page-element {
+        animation: rise-in 500ms ease-out backwards;
+    }
+
+    .featured { animation-delay: 70ms; }
+    .p1, .c1 { animation-delay: 140ms; }
+    .p2, .c2 { animation-delay: 200ms; }
+    .p3, .c3 { animation-delay: 260ms; }
+    .contact-tile { animation-delay: 320ms; }
+
+    /* The monogram smoulders */
+    .monogram {
+        animation: smoulder 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes smoulder {
+        from { box-shadow: 0 0 8px rgba(251, 146, 60, 0.35); }
+        to { box-shadow: 0 0 26px rgba(225, 29, 116, 0.7); }
+    }
 }

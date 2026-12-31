@@ -1,14 +1,38 @@
 ﻿@{
     var currentPage = ViewContext.RouteData.Values["page"] as string;
     string NavClass(string page) => currentPage == page ? "active" : "";
+
+    var pageTitle = ViewData["Title"] is string title ? $"{title} · {Portfolio.Name}" : Portfolio.Name;
+
+    // Read by the command palette (client/src/app/command-palette)
+    var paletteData = new
+    {
+        Portfolio.GitHubUrl,
+        Portfolio.LinkedInUrl,
+        Projects = Portfolio.Projects.Select(p => new
+        {
+            p.Slug, p.Title, Stack = p.Stack.Select(t => t.Name), p.GitHubUrl, p.LiveUrl, p.LiveLabel,
+        }),
+    };
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@(ViewData["Title"] is string title ? $"{title} · {Portfolio.Name}" : Portfolio.Name)</title>
+    <title>@pageTitle</title>
     <meta name="description" content="@Portfolio.Name: @Portfolio.Headline" />
+    @* The card shown when a link to the site is shared, e.g. on LinkedIn *@
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@Portfolio.Name" />
+    <meta property="og:title" content="@pageTitle" />
+    <meta property="og:description" content="@Portfolio.Headline" />
+    <meta property="og:url" content="@(Portfolio.SiteUrl + Context.Request.Path)" />
+    <meta property="og:image" content="@(Portfolio.SiteUrl)/images/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@Portfolio.Name: @Portfolio.Headline" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @if (ViewData["PageCSS"] != null)
@@ -17,6 +41,8 @@
     }
 </head>
 <body class="@ViewData["BodyClass"]">
+    <portfolio-embers></portfolio-embers>
+
     <header>
         <button id="open-sidebar-button" onclick="openSidebar()" aria-label="Open menu" aria-controls="navbar">
             <img height="40" width="40" alt="" src="~/images/menu_40dp_C9C9C9_FILL0_wght300_GRAD0_opsz40.svg">
@@ -33,6 +59,7 @@
                 <li><a asp-area="" asp-page="/About" class="@NavClass("/About")">About</a></li>
                 <li><a asp-area="" asp-page="/Projects" class="@NavClass("/Projects")">Projects</a></li>
                 <li><a asp-area="" asp-page="/Contact" class="@NavClass("/Contact")">Contact</a></li>
+                <li class="palette-li"><portfolio-palette></portfolio-palette></li>
             </ul>
         </nav>
     </header>
@@ -45,13 +72,15 @@
 
     <footer>
         <div>
-            &copy; @DateTime.Now.Year @Portfolio.Name
+            &copy; <span id="copyright-year">@DateTime.Now.Year</span> @Portfolio.Name
             · <a href="@Portfolio.GitHubUrl">GitHub</a>
             · <a href="@Portfolio.LinkedInUrl">LinkedIn</a>
         </div>
     </footer>
 
+    <script type="application/json" id="portfolio-data">@Json.Serialize(paletteData)</script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script type="module" src="~/ng/main.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

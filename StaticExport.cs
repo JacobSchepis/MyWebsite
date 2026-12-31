@@ -21,7 +21,7 @@ public static class StaticExport
     ];
 
     // Everything the pages reference from wwwroot; the rest is left out
-    private static readonly string[] AssetFolders = ["css", "js", "images"];
+    private static readonly string[] AssetFolders = ["css", "js", "ng", "images"];
     private static readonly string[] AssetFiles = ["favicon.ico", "lib/bootstrap/dist/css/bootstrap.min.css"];
 
     public static async Task RunAsync(WebApplication app, string outputDir)

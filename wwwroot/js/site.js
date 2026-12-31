@@ -12,3 +12,6 @@ function openSidebar() {
 function closeSidebar() {
     navbar.classList.remove('show')
 }
+
+// The page is built ahead of time, so the year in it is the year of the last deploy
+document.getElementById('copyright-year').textContent = new Date().getFullYear()

@@ -1,0 +1,121 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.trigger:hover {
+  color: var(--heading-color);
+  border-color: var(--accent);
+}
+
+kbd {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--surface-border);
+  color: var(--heading-color);
+  font:
+    bold 0.75rem Arial,
+    sans-serif;
+}
+
+/* No keyboard, no shortcut */
+@media (hover: none) {
+  kbd {
+    display: none;
+  }
+}
+
+dialog {
+  width: min(560px, calc(100vw - 2rem));
+  margin: 12dvh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-color);
+  box-shadow: 0 24px 80px rgba(251, 146, 60, 0.22);
+}
+
+dialog::backdrop {
+  background: rgba(20, 12, 16, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--heading-color);
+  font-size: 1.1rem;
+  /* The only control in the dialog, and the caret shows where focus is */
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--muted-text);
+}
+
+ul {
+  display: block; /* the site's nav lists are flex rows */
+  max-height: min(420px, 55dvh);
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+li[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+small {
+  color: var(--muted-text);
+}
+
+li[aria-selected='true'] small {
+  color: inherit;
+}
+
+p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+  color: var(--muted-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: pop 180ms ease-out;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+    }
+  }
+}

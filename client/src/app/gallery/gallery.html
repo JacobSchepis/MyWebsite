@@ -1,0 +1,37 @@
+<div class="controls" role="group" aria-label="Gallery controls">
+  <div class="thumbnails">
+    @for (slide of slides; track slide.title; let i = $index) {
+      <button
+        type="button"
+        class="thumbnail"
+        [attr.aria-label]="'Show ' + slide.title"
+        [attr.aria-current]="i === index()"
+        [title]="slide.title"
+        (click)="choose(i)"
+      >
+        <img [src]="slide.image" alt="" />
+      </button>
+    }
+  </div>
+
+  <button type="button" class="round" aria-label="Previous project" (click)="choose(index() - 1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button
+    type="button"
+    class="round"
+    [attr.aria-label]="playing() ? 'Pause slideshow' : 'Play slideshow'"
+    (click)="playing.set(!playing())"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      @if (playing()) {
+        <path d="M9 6v12M15 6v12" />
+      } @else {
+        <path d="M8 5l11 7-11 7z" />
+      }
+    </svg>
+  </button>
+  <button type="button" class="round" aria-label="Next project" (click)="choose(index() + 1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</div>
