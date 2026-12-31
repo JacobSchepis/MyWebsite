@@ -3,8 +3,9 @@
 @{
     ViewData["PageCSS"] = "index.css";
     ViewData["BodyClass"] = "fill-screen";
-    var featured = Portfolio.Projects[0];
-    var others = Portfolio.Projects.Skip(1).Take(3).ToList();
+    // Projects with a screenshot go in the gallery; the small tiles show the next few without
+    var gallery = Portfolio.Projects.Where(p => p.Image != null);
+    var others = Portfolio.Projects.Where(p => p.Image == null).Take(3).ToList();
 }
 
 <section class="main-element">
@@ -34,21 +35,32 @@
         </div>
     </div>
 
-    <article class="main-page-element featured">
-        <span class="tile-label">Featured project</span>
-        <a href="@featured.GitHubUrl" class="featured-image">
-            <img src="@featured.Image" alt="@featured.ImageAlt" loading="lazy" />
-        </a>
-        <h2>@featured.Title</h2>
-        <p>@featured.Description</p>
-        <div class="action-links">
-            @if (featured.LiveUrl != null)
+    <section class="main-page-element featured" aria-label="Featured projects">
+        <span class="tile-label">Featured projects</span>
+        <div class="gallery-track">
+            @foreach (var project in gallery)
             {
-                <a class="action-button" href="@featured.LiveUrl">Live demo</a>
+                <article class="gallery-slide">
+                    <a href="@project.PrimaryUrl" class="featured-image">
+                        <img src="@project.Image" alt="@project.ImageAlt" />
+                    </a>
+                    <h2>@project.Title</h2>
+                    <p>@project.Summary</p>
+                    <div class="action-links">
+                        @if (project.LiveUrl != null)
+                        {
+                            <a class="action-button" href="@project.LiveUrl">@project.LiveLabel</a>
+                        }
+                        @if (project.GitHubUrl != null)
+                        {
+                            <a class="action-button secondary" href="@project.GitHubUrl">Code on GitHub</a>
+                        }
+                    </div>
+                </article>
             }
-            <a class="action-button secondary" href="@featured.GitHubUrl">Code on GitHub</a>
         </div>
-    </article>
+        <portfolio-gallery></portfolio-gallery>
+    </section>
 
     @for (var i = 0; i < others.Count; i++)
     {

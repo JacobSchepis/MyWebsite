@@ -35,6 +35,7 @@ public static class Portfolio
 
     public const string Name = "Jacob Schepis";
     public const string Headline = "Software Engineering student (Macquarie University, starting 2027) · C# / .NET developer · Sydney";
+    public const string SiteUrl = "https://www.jacobschepis.com";
     public const string GitHubUrl = "https://github.com/JacobSchepis";
     public const string LinkedInUrl = "https://linkedin.com/in/jacob-schepis";
 

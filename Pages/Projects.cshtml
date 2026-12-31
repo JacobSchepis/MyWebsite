@@ -3,16 +3,23 @@
 @{
     ViewData["Title"] = "Projects";
     ViewData["PageCSS"] = "projects.css";
+
+    // Offer the main stack as filters, minus anything no project lists
+    var filterTechs = Portfolio.Stack
+        .Where(tech => Portfolio.Projects.Any(p => p.Stack.Contains(tech)))
+        .Select(tech => tech.Name);
 }
 
 <section>
 
     <h1>My Projects</h1>
 
+    <portfolio-filter techs="@System.Text.Json.JsonSerializer.Serialize(filterTechs)"></portfolio-filter>
+
     <div class="projects-grid">
         @foreach (var project in Portfolio.Projects)
         {
-            <article class="project" id="@project.Slug">
+            <article class="project" id="@project.Slug" data-techs="@System.Text.Json.JsonSerializer.Serialize(project.Stack.Select(t => t.Name))">
                 @if (project.Image != null && (project.LiveUrl ?? project.GitHubUrl) is string imageLink)
                 {
                     <a href="@imageLink" class="project-image">

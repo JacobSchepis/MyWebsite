@@ -1,0 +1,17 @@
+<div class="chips" role="group" aria-label="Filter projects by technology">
+  <button type="button" [attr.aria-pressed]="active() === null" (click)="choose(null)">
+    All <span>{{ count(null) }}</span>
+  </button>
+  @for (tech of techs(); track tech) {
+    <button type="button" [attr.aria-pressed]="active() === tech" (click)="choose(tech)">
+      {{ tech }} <span>{{ count(tech) }}</span>
+    </button>
+  }
+</div>
+<p class="visually-hidden" role="status">
+  {{
+    active()
+      ? 'Showing ' + shown() + (shown() === 1 ? ' project' : ' projects') + ' using ' + active()
+      : ''
+  }}
+</p>

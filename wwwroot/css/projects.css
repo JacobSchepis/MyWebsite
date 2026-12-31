@@ -91,3 +91,22 @@
         padding: 0.5rem 0.75rem;
         font-size: 0.9rem;
     }
+
+/* ---------- Technology filter ---------- */
+
+portfolio-filter {
+    display: block;
+    min-height: 2.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.project[hidden] {
+    display: none;
+}
+
+/* The project a link (e.g. from the search menu) points at */
+.project:target {
+    scroll-margin-top: 1.25rem;
+    border-color: var(--accent);
+    box-shadow: 0 0 28px rgba(251, 146, 60, 0.35);
+}

@@ -402,3 +402,7 @@ FodyWeavers.xsd
 
 # Static site export (dotnet run -- --export dist)
 dist/
+
+# Angular (client/) cache and build output
+client/.angular/
+wwwroot/ng/
