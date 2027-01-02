@@ -10,7 +10,7 @@ describe('Gallery', () => {
     reduced = false;
     window.matchMedia = () => ({ matches: reduced }) as MediaQueryList;
     tile = document.createElement('section');
-    const slide = (title: string) => `<article><h2>${title}</h2><img src="/a.png"></article>`;
+    const slide = (title: string) => `<article data-title="${title}"><img src="/a.png"></article>`;
     tile.innerHTML = `<div class="gallery-track">${['A', 'B', 'C'].map(slide).join('')}</div>`;
     (tile.firstElementChild as HTMLElement).scrollTo = () => {};
     document.body.append(tile);

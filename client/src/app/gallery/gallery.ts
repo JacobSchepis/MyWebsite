@@ -22,7 +22,7 @@ export class Gallery {
     this.track.children as Iterable<HTMLElement>,
     (element) => ({
       element,
-      title: element.querySelector('h2')!.textContent.trim(),
+      title: element.dataset['title']!,
       image: element.querySelector('img')!.src,
     }),
   );
