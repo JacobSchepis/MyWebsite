@@ -79,6 +79,16 @@ public static class Portfolio
     public static readonly IReadOnlyList<Project> Projects =
     [
         new(
+            Slug: "language-app",
+            Title: "Language App",
+            Summary: "Learn Bangla, Hindi and Mandarin through translation lessons.",
+            Description: "My main project at the moment: a web app for learning Bangla, Hindi and Mandarin together. One path of 20 modules covers all three languages, with six kinds of exercise, spaced repetition behind the scenes and alphabet practice. Blazor WebAssembly on .NET 10 with an ASP.NET Core API, EF Core and SQLite, and 164 automated tests.",
+            Stack: [Techs.CSharp, Techs.Blazor, Techs.DotNet, Techs.Sqlite],
+            GitHubUrl: "https://github.com/JacobSchepis/LanguageApp",
+            Image: "/images/projects/language-app.jpg",
+            ImageAlt: "The Language App's module path, starting with Greetings and Getting by, with words in Bangla, Hindi and Mandarin",
+            InProgress: true),
+        new(
             Slug: "workshop-dashboard",
             Title: "Workshop Dashboard",
             Summary: "Operations dashboard for a medical-equipment repair workshop.",

@@ -40,11 +40,17 @@
         <div class="gallery-track">
             @foreach (var project in gallery)
             {
-                <article class="gallery-slide">
-                    <a href="@project.PrimaryUrl" class="featured-image">
+                <article class="gallery-slide" data-title="@project.Title">
+                    <a href="@(project.PrimaryUrl ?? $"/projects#{project.Slug}")" class="featured-image">
                         <img src="@project.Image" alt="@project.ImageAlt" />
                     </a>
-                    <h2>@project.Title</h2>
+                    <h2>
+                        @project.Title
+                        @if (project.InProgress)
+                        {
+                            <span class="status-pill">In progress</span>
+                        }
+                    </h2>
                     <p>@project.Summary</p>
                     <div class="action-links">
                         @if (project.LiveUrl != null)
